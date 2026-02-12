@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kiss Day 💋</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ffffff,#ffd6de,#ff2e63);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.float{
+  position:fixed;
+  bottom:-30px;
+  animation:floatUp linear infinite;
+  opacity:.9;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-110vh);}
+}
+
+.card{
+  background:white;
+  padding:40px;
+  border-radius:28px;
+  box-shadow:0 18px 55px rgba(0,0,0,.18);
+  width:92vw;
+  max-width:480px;
+  text-align:center;
+  z-index:2;
+}
+
+h2{ color:#c70039; font-size:26px; }
+p{ font-size:18px; line-height:1.6; }
+
+button{
+  background:#c70039;
+  color:white;
+  border:none;
+  padding:15px 28px;
+  border-radius:30px;
+  font-size:18px;
+  margin-top:18px;
+}
+
+.photo{
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid #ffb3c1;
+  margin:10px 0;
+}
+
+.photo2{
+  width:220px;
+  border-radius:18px;
+  margin:10px 0;
+}
+
+.gif{
+  width:240px;
+  border-radius:18px;
+  margin:14px 0;
+}
+
+.barWrap{
+  width:100%;
+  height:14px;
+  background:#ffd6de;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:16px;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:#c70039;
+  animation:load 2s linear forwards;
+}
+
+@keyframes load{
+  to{width:100%;}
+}
+
+.poem{
+  font-style:italic;
+  line-height:1.7;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const emojis=["💋","❤️","🤍","🤗"];
+for(let i=0;i<32;i++){
+ let e=document.createElement("div");
+ e.className="float";
+ e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.fontSize=(18+Math.random()*24)+"px";
+ e.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(e);
+}
+</script>
+
+<div class="card" id="box">
+<h2>Kiss Day 💋</h2>
+<img class="photo" src="ritika.jpg">
+<img class="gif" src="comehere.gif">
+<p>Come here… I have something for you 💋</p>
+<button onclick="next1()">Start</button>
+</div>
+
+<script>
+
+function next1(){
+document.getElementById("bgm").play();
+box.innerHTML=`
+<h2>When I Look At You 💋</h2>
+<img class="photo" src="ritika.jpg">
+<img class="photo2" src="ritika2.jpg">
+<p>Every time I look at you,<br>
+I feel the urge to come closer.</p>
+<button onclick="next2()">Next</button>`;
+}
+
+function next2(){
+box.innerHTML=`
+<h2>Cheek Kisses 💋</h2>
+<img class="gif" src="cheek.gif">
+<p>Your cheeks were made<br>
+for my soft kisses.</p>
+<button onclick="next3()">Next</button>`;
+}
+
+function next3(){
+box.innerHTML=`
+<h2>Forehead Kiss 🤍</h2>
+<img class="gif" src="forehead.gif">
+<p>Come to me whenever the world gets harsh…<br>
+my kiss will be your pause.</p>
+<button onclick="next4()">Next</button>`;
+}
+
+function next4(){
+box.innerHTML=`
+<h2>Hold To Send Kiss 💋</h2>
+<img class="gif" src="lip.gif">
+<p>Press and hold</p>
+<button
+onmousedown="startHold()"
+onmouseup="cancelHold()"
+ontouchstart="startHold()"
+ontouchend="cancelHold()">Hold</button>`;
+}
+
+let holdTimer;
+
+function startHold(){
+ holdTimer=setTimeout(sendKiss,1500);
+}
+
+function cancelHold(){
+ clearTimeout(holdTimer);
+}
+
+function sendKiss(){
+box.innerHTML=`
+<h2>Sending Kisses… 💋</h2>
+<img class="gif" src="lip.gif">
+<div class="barWrap"><div class="bar"></div></div>
+<p>Delivering gently…</p>`;
+setTimeout(showPoem,2200);
+}
+
+function showPoem(){
+box.innerHTML=`
+<h2>For You 💋</h2>
+<div class="poem">
+Kiss day feels like a secret burning on my lips,<br>
+your name resting there like a promise.<br>
+Distance is cruel — it steals the smallest things,<br>
+like the warmth two inches apart can bring.<br><br>
+
+Every time I imagine your lips, I lose my calm —<br>
+I just want to kiss you breathless.<br>
+Your soft cheeks, your beautiful eyes,<br>
+your forehead — whenever the world feels heavy on you.<br><br>
+
+No grand scene — just you, just close, just real,<br>
+where even silence turns electric.<br>
+One long pause where hearts speak first —<br>
+and every kiss says what words never could.
+</div>`;
+}
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
